@@ -2257,3 +2257,195 @@ summary {
 @media (max-width: 980px) {
   .results-anchor { scroll-margin-top: 104px; }
 }
+
+/* ==========================================================================
+   Responsive layout (tablet ≤ 980px, phone ≤ 640px, small phone ≤ 380px)
+   ========================================================================== */
+
+/* Base fixes that matter at every width */
+.prompt-text-input { min-width: 0; } /* inputs default to ~20ch min width: this was widening the page on phones */
+.sources { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.stats { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
+.kb-chunks-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.nexus-main img, .nexus-main svg { max-width: 100%; }
+.source-excerpt, .claims li, .chat-query-text, .answer-q, .attached-doc-title { overflow-wrap: anywhere; }
+
+/* Mobile-only controls are hidden on desktop */
+.mobile-nav-start, .sidebar-close { display: none; }
+.sidebar-backdrop { display: none; }
+
+@media (max-width: 980px) {
+  /* Sidebar becomes a slide-out drawer opened from the ☰ button */
+  .nexus-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(300px, 86vw);
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: none;
+    z-index: 60;
+    transform: translateX(-100%);
+    visibility: hidden; /* also removes the closed drawer from keyboard focus */
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+    box-shadow: 12px 0 40px rgba(0, 0, 0, 0.5);
+  }
+  .nexus-sidebar.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.25s ease, visibility 0s;
+  }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(3, 7, 18, 0.6);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+  .sidebar-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 18px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  /* Top bar: ☰ + brand on the left, actions on the right */
+  .nexus-top-nav { margin-bottom: 18px; gap: 10px; }
+  .mobile-nav-start { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .btn-mobile-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-main);
+    cursor: pointer;
+  }
+  .mobile-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .mobile-brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: #022c22;
+    background: linear-gradient(135deg, #2dd4bf 0%, #06b6d4 100%);
+  }
+  .mobile-brand-name { font-weight: 700; font-size: 17px; color: var(--text-main); }
+  .trust-pill { display: none; } /* the brand takes its place */
+
+  .nexus-main { padding: 16px 20px 40px; }
+}
+
+@media (max-width: 640px) {
+  .nexus-main { padding: 12px 14px 32px; }
+
+  /* Top bar: Knowledge Base becomes an icon button */
+  .btn-kb-dropdown { padding: 0; width: 40px; height: 40px; justify-content: center; }
+  .btn-kb-dropdown .kb-label, .btn-kb-dropdown .kb-chevron { display: none; }
+
+  /* Hero: compact text, decorative artwork hidden */
+  .nexus-hero-section { margin-bottom: 16px; gap: 0; }
+  .hero-main-title { font-size: 30px; margin-bottom: 10px; }
+  .hero-description { font-size: 14.5px; line-height: 1.55; }
+  .hero-artwork-container { display: none; }
+
+  /* Question bar */
+  .prompt-input-bar { height: 54px; padding: 0 6px 0 14px; }
+  .sparkle-prefix { margin-right: 10px; }
+  .prompt-text-input { font-size: 16px; } /* 16px stops iOS Safari zooming in on focus */
+  .prompt-actions-right { gap: 4px; flex-shrink: 0; }
+  .btn-attachment { width: 36px; height: 36px; }
+  .btn-ask-glow { width: 42px; height: 42px; padding: 0; justify-content: center; }
+  .btn-ask-glow > span { display: none; } /* icon-only; the button keeps aria-label="Ask" */
+  .btn-cancel { padding: 0 12px; }
+
+  /* Search scope */
+  .scope-bar { margin-left: 4px; }
+  .scope-select { flex: 1 1 160px; max-width: 100%; }
+
+  /* Suggestions: compact, left-aligned */
+  .try-asking-chips-row { gap: 8px; }
+  .suggestion-chip { padding: 8px 12px; font-size: 13px; text-align: left; max-width: 100%; }
+
+  /* Results card */
+  .active-chat-container { padding: 16px 14px; border-radius: 16px; }
+  .chat-message-row { gap: 10px; }
+  .nexus-avatar { width: 30px; height: 30px; font-size: 13px; }
+  .chat-query-text { font-size: 16px; line-height: 1.35; }
+  .claims li { font-size: 15px; }
+  .source-actions { flex-wrap: wrap; gap: 6px; }
+  .scope-hint { padding: 10px 12px; }
+  .scope-hint-btn { width: 100%; }
+
+  /* "How this answer was produced": two stat tiles per row */
+  .stats { gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trace { flex-wrap: wrap; row-gap: 6px; }
+  .table-wrap table { min-width: 520px; } /* scroll sideways inside its box instead of squashing */
+
+  /* Modals become bottom sheets that use the whole width */
+  .modal-backdrop { padding: 0; align-items: flex-end; }
+  .modal-box,
+  .kb-modal-box {
+    max-width: 100%;
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 18px 18px 0 0;
+  }
+  .modal-body { max-height: none; flex: 1 1 auto; min-height: 0; padding: 16px; }
+  .kb-modal-body { padding: 16px; }
+  .modal-header { padding-left: 16px; padding-right: 12px; }
+  .modal-footer { padding-left: 16px; padding-right: 16px; }
+  .status-grid { grid-template-columns: 1fr; }
+  .kb-input-grid { grid-template-columns: 1fr; }
+  .kb-telemetry-strip { grid-template-columns: 1fr 1fr; }
+  .upload-tabs { flex-wrap: wrap; }
+  .upload-tab-btn { flex: 1 1 140px; }
+
+  /* Full-passage view (older modal styles) */
+  .modal { padding: 0; align-items: flex-end; }
+  .modal-card { width: 100%; max-width: 100%; max-height: 92dvh; border-radius: 18px 18px 0 0; }
+}
+
+@media (max-width: 380px) {
+  .hero-main-title { font-size: 27px; }
+  .scope-label { display: none; }
+  .mobile-brand-name { font-size: 16px; }
+}
+
+/* Full-passage view: its close button uses the older .btn-ghost class, unstyled since the redesign */
+.drawer-head .btn-ghost {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+.drawer-head .btn-ghost:hover { color: var(--text-main); border-color: rgba(255, 255, 255, 0.3); }

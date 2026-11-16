@@ -1,5 +1,5 @@
 import React from 'react'
-import { MessageSquare, Clock, BookOpen, Settings, Info, Sparkles, ChevronRight } from 'lucide-react'
+import { MessageSquare, Clock, BookOpen, Settings, Info, Sparkles, ChevronRight, X } from 'lucide-react'
 
 export default function Sidebar({
   onNewChat,
@@ -9,9 +9,16 @@ export default function Sidebar({
   onOpenAbout,
   activeTab = 'chat',
   online = true,
+  open = false, // mobile/tablet: slide-out drawer state (desktop ignores it)
+  onClose,
 }) {
   return (
-    <aside className="nexus-sidebar">
+    <aside id="nexus-sidebar" className={`nexus-sidebar ${open ? 'is-open' : ''}`} aria-label="Main navigation">
+      {/* Close button: only visible when the sidebar is a slide-out drawer */}
+      <button type="button" className="sidebar-close" onClick={onClose} aria-label="Close menu">
+        <X size={20} />
+      </button>
+
       {/* Brand Header */}
       <div className="sidebar-brand" onClick={onNewChat} role="button" tabIndex={0} title="Start new conversation">
         <div className="brand-icon-squircle">

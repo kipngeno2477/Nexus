@@ -77,6 +77,7 @@ export default function PromptInput({
           <button
             type="submit"
             className="btn-ask-glow"
+            aria-label="Ask"
             disabled={!question.trim()}
             title="Ask question"
           >

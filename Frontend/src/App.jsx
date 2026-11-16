@@ -47,6 +47,7 @@ export default function App() {
   const [aboutOpen, setAboutOpen] = useState(false)
   const [historyOpen, setHistoryOpen] = useState(false)
   const [uploadOpen, setUploadOpen] = useState(false)
+  const [navOpen, setNavOpen] = useState(false) // mobile/tablet sidebar drawer
 
   // Telemetry & Documents
   const [h, setH] = useState(null)
@@ -66,6 +67,24 @@ export default function App() {
   ])
 
   const abortRef = useRef(null)
+
+  // Mobile drawer: Escape closes it; the page behind doesn't scroll while it's open.
+  useEffect(() => {
+    if (!navOpen) return
+    const onKey = (e) => e.key === 'Escape' && setNavOpen(false)
+    window.addEventListener('keydown', onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prev
+    }
+  }, [navOpen])
+  // Sidebar actions close the drawer first (no effect on desktop, where it is always visible).
+  const viaNav = (fn) => () => {
+    setNavOpen(false)
+    fn()
+  }
   const resultsRef = useRef(null)
   const dockSentinelRef = useRef(null)
   const [dockStuck, setDockStuck] = useState(false)
@@ -236,21 +255,26 @@ export default function App() {
     <div className="nexus-layout">
       {/* Left Sidebar */}
       <Sidebar
-        onNewChat={handleNewChat}
-        onOpenHistory={() => setHistoryOpen(true)}
-        onOpenKb={() => setKbOpen(true)}
-        onOpenSettings={() => setSettingsOpen(true)}
-        onOpenAbout={() => setAboutOpen(true)}
+        open={navOpen}
+        onClose={() => setNavOpen(false)}
+        onNewChat={viaNav(handleNewChat)}
+        onOpenHistory={viaNav(() => setHistoryOpen(true))}
+        onOpenKb={viaNav(() => setKbOpen(true))}
+        onOpenSettings={viaNav(() => setSettingsOpen(true))}
+        onOpenAbout={viaNav(() => setAboutOpen(true))}
         online={h?.status !== 0}
       />
+
+      {/* Mobile/tablet: dim the page behind the open drawer; tap to close */}
+      {navOpen && <div className="sidebar-backdrop" onClick={() => setNavOpen(false)} aria-hidden="true" />}
 
       {/* Main Canvas */}
       <main className="nexus-main">
         {/* Top Navbar */}
         <TopNav
           onOpenKb={() => setKbOpen(true)}
-          chunksCount={h?.data?.knowledgeBase?.chunks}
-          modelName={h?.data?.model?.model}
+          onOpenMenu={() => setNavOpen(true)}
+          menuOpen={navOpen}
         />
 
         {/* Hero Section */}
